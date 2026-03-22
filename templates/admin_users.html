@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12 d-flex justify-content-between align-items-center">
+        <h2 class="fw-bold">Manage Users</h2>
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary rounded-pill">Back to Dashboard</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card glass-card border-0 rounded-4 p-4">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle bg-transparent mb-0">
+                    <thead>
+                        <tr class="border-secondary">
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Credits</th>
+                            <th>Joined</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users.items %}
+                        <tr class="border-secondary border-opacity-25">
+                            <td>{{ user.id }}</td>
+                            <td class="fw-bold">{{ user.username }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                {% if user.role == 'admin' %}
+                                <span class="badge bg-danger">Admin</span>
+                                {% else %}
+                                <span class="badge bg-secondary">User</span>
+                                {% endif %}
+                            </td>
+                            <td><span class="badge bg-warning text-dark">{{ user.credits }}</span></td>
+                            <td>{{ user.created_at.strftime('%b %d, %Y') }}</td>
+                            <td class="text-end">
+                                <!-- Add Credits Form -->
+                                <form action="{{ url_for('admin.add_credits', user_id=user.id) }}" method="POST"
+                                    class="d-inline-flex align-items-center me-2">
+                                    <input type="number" name="amount"
+                                        class="form-control form-control-sm bg-dark text-light border-secondary me-1"
+                                        style="width: 70px;" placeholder="+Cr" min="1" required>
+                                    <button type="submit" class="btn btn-sm btn-success" title="Add Credits">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd"
+                                                d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z" />
+                                        </svg>
+                                    </button>
+                                </form>
+
+                                <!-- Delete User Form -->
+                                {% if user.role != 'admin' %}
+                                <form action="{{ url_for('admin.delete_user', user_id=user.id) }}" method="POST"
+                                    class="d-inline"
+                                    onsubmit="return confirm('WARNING: Are you sure you want to delete user {{ user.username }} and all their images?');">
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Delete User">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                                            <path
+                                                d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5Zm-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5ZM4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5Z" />
+                                        </svg>
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">No users found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            {% if users.pages > 1 %}
+            <div class="mt-4 d-flex justify-content-center">
+                <nav aria-label="Page navigation">
+                    <ul class="pagination">
+                        <li class="page-item {% if not users.has_prev %}disabled{% endif %}">
+                            <a class="page-link bg-dark text-light border-secondary"
+                                href="{{ url_for('admin.users_list', page=users.prev_num) }}">Previous</a>
+                        </li>
+                        {% for page_num in users.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2)
+                        %}
+                        {% if page_num %}
+                        <li class="page-item {% if users.page == page_num %}active{% endif %}">
+                            <a class="page-link {% if users.page == page_num %}bg-primary border-primary{% else %}bg-dark text-light border-secondary{% endif %}"
+                                href="{{ url_for('admin.users_list', page=page_num) }}">{{ page_num }}</a>
+                        </li>
+                        {% else %}
+                        <li class="page-item disabled"><span
+                                class="page-link bg-dark text-light border-secondary">...</span></li>
+                        {% endif %}
+                        {% endfor %}
+                        <li class="page-item {% if not users.has_next %}disabled{% endif %}">
+                            <a class="page-link bg-dark text-light border-secondary"
+                                href="{{ url_for('admin.users_list', page=users.next_num) }}">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

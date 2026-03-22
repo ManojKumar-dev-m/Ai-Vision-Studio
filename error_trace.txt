@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<string>", line 14, in <module>
+  File "C:\Users\Cap\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\inference\_client.py", line 1461, in image_to_text
+    provider_helper = get_provider_helper(self.provider, task="image-to-text", model=model_id)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Cap\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\inference\_providers\__init__.py", line 252, in get_provider_helper
+    provider = next(iter(provider_mapping)).provider
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

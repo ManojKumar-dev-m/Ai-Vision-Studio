@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}AI Generator{% endblock %}
+{% block content %}
+<div class="row mb-5 justify-content-center">
+    <div class="col-lg-8">
+        <div class="card glass-card border-0 rounded-4 p-4 p-md-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Create Masterpiece</h2>
+                <p class="text-muted">Turn your imagination into stunning visuals in seconds.</p>
+            </div>
+
+            <form method="POST" action="" onsubmit="showLoading()">
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label for="prompt" class="form-label fw-semibold mb-0">Image Prompt <span
+                                class="text-danger">*</span></label>
+                        <div>
+                            <button type="button" id="enhanceBtn"
+                                class="btn btn-outline-primary btn-sm rounded-pill me-2" title="Enhance Prompt">
+                                Enhance Prompt ✨
+                            </button>
+                            <button type="button" id="micButton" class="btn btn-outline-secondary btn-sm rounded-pill"
+                                title="Use Voice Input">
+                                🎤 <span id="micStatus">Voice Input</span>
+                            </button>
+                        </div>
+                    </div>
+                    <textarea class="form-control rounded-4 p-3 bg-dark bg-opacity-50" id="prompt" name="prompt"
+                        rows="3" placeholder="Describe the image you want to generate in detail..." required></textarea>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-12 mb-3">
+                        <label for="negative_prompt" class="form-label fw-semibold text-muted">Negative Prompt
+                            (Optional)</label>
+                        <input type="text" class="form-control rounded-pill px-4 bg-dark bg-opacity-50"
+                            id="negative_prompt" name="negative_prompt" placeholder="Elements you want to avoid...">
+                    </div>
+                </div>
+
+                <div class="row mb-5">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label for="style" class="form-label fw-semibold">Art Style</label>
+                        <select class="form-select rounded-pill px-4 bg-dark bg-opacity-50 form-control" id="style"
+                            name="style">
+                            <option value="None">None (Default)</option>
+                            <option value="Photorealistic">Photorealistic</option>
+                            <option value="Anime">Anime</option>
+                            <option value="Digital Art">Digital Art</option>
+                            <option value="Oil Painting">Oil Painting</option>
+                            <option value="Cyberpunk">Cyberpunk</option>
+                            <option value="3D Render">3D Render</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="size" class="form-label fw-semibold">Dimensions</label>
+                        <select class="form-select rounded-pill px-4 bg-dark bg-opacity-50 form-control" id="size"
+                            name="size">
+                            <option value="1024x1024">Square (1024x1024)</option>
+                            <option value="896x1152">Portrait (896x1152)</option>
+                            <option value="1152x896">Landscape (1152x896)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" id="generateAutoBtn"
+                        class="btn btn-generate rounded-pill py-3 fw-bold fs-5 shadow">
+                        Generate Image <span class="badge bg-light text-dark ms-2 rounded-pill">1 Credit</span>
+                    </button>
+                    <small class="text-center text-muted mt-2">Generating takes about 10-15 seconds</small>
+                </div>
+
+                <div id="voiceFlowIndicator"
+                    class="d-none mt-4 p-3 bg-dark bg-opacity-50 rounded-4 border border-secondary">
+                    <h6 class="text-center text-muted mb-3"><small>Automated Creative Assistant</small></h6>
+                    <div class="d-flex justify-content-around align-items-center text-center">
+                        <div class="step text-muted" id="stepVoice">
+                            <div class="fs-3 mb-1">🎤</div>
+                            <small class="fw-bold">Listening...</small>
+                        </div>
+                        <div class="text-muted fs-4">→</div>
+                        <div class="step text-muted" id="stepEnhance">
+                            <div class="fs-3 mb-1">✨</div>
+                            <small class="fw-bold">Enhancing...</small>
+                        </div>
+                        <div class="text-muted fs-4">→</div>
+                        <div class="step text-muted" id="stepGenerate">
+                            <div class="fs-3 mb-1">🖼️</div>
+                            <small class="fw-bold">Generating...</small>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Image to Description Section -->
+<div class="row mb-5 justify-content-center">
+    <div class="col-lg-8">
+        <div class="card glass-card border-0 rounded-4 p-4 p-md-5">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold">Image to Description</h3>
+                <p class="text-muted">Upload an image to get an AI-generated descriptive prompt.</p>
+            </div>
+
+            <form id="describeImageForm">
+                <div class="mb-4">
+                    <label for="uploadImage" class="form-label fw-semibold">Upload Image <small
+                            class="text-muted">(JPG/PNG, Max 5MB)</small></label>
+                    <input class="form-control rounded-pill bg-dark bg-opacity-50" type="file" id="uploadImage"
+                        name="image" accept=".jpg, .jpeg, .png" required>
+                </div>
+
+                <div class="text-center mb-4">
+                    <button type="submit" id="describeBtn"
+                        class="btn btn-outline-info rounded-pill py-2 px-4 fw-bold shadow-sm">
+                        Generate Description
+                    </button>
+                </div>
+            </form>
+
+            <div id="descriptionResultContainer"
+                class="d-none mt-4 p-4 bg-dark bg-opacity-75 rounded-4 border border-info">
+                <h6 class="text-info mb-2 text-uppercase fw-bold"><small>Generated Description:</small></h6>
+                <p id="generatedDescriptionText" class="fs-5 mb-4 text-white" style="min-height: 3rem;"></p>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <button id="copyDescBtn" class="btn btn-sm btn-outline-light rounded-pill">
+                        <i class="bi bi-clipboard"></i> Copy Description
+                    </button>
+                    <button id="useDescPromptBtn" class="btn btn-sm btn-info rounded-pill text-dark fw-bold">
+                        Use as Image Prompt 🚀
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="text-center">
+        <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <h4 id="loadingMessage" class="mt-4 fw-bold text-white">Summoning AI pixels...</h4>
+        <p class="text-muted">Please don't refresh the page.</p>
+    </div>
+</div>
+{% endblock %}

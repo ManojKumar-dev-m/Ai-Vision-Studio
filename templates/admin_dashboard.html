@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12 d-flex justify-content-between align-items-center">
+        <h2 class="fw-bold">Admin Dashboard</h2>
+        <a href="{{ url_for('admin.users_list') }}" class="btn btn-outline-primary rounded-pill">Manage All Users</a>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <!-- Stat 1 -->
+    <div class="col-md-4 mb-4">
+        <div class="card glass-card hover-card border-0 rounded-4 p-3">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0 bg-info bg-opacity-10 p-3 rounded-circle text-info">
+                        <i class="bi bi-people-fill fs-3"></i>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                            class="bi bi-people-fill" viewBox="0 0 16 16">
+                            <path
+                                d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7Zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5.784 6A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
+                        </svg>
+                    </div>
+                    <div class="flex-grow-1 ms-4">
+                        <h6 class="text-muted mb-1 text-uppercase fw-semibold">Total Users</h6>
+                        <h2 class="mb-0 fw-bold">{{ total_users }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Stat 2 -->
+    <div class="col-md-4 mb-4">
+        <div class="card glass-card hover-card border-0 rounded-4 p-3">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0 bg-primary bg-opacity-10 p-3 rounded-circle text-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                            class="bi bi-images" viewBox="0 0 16 16">
+                            <path d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" />
+                            <path
+                                d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2zM14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1zM2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1h-10z" />
+                        </svg>
+                    </div>
+                    <div class="flex-grow-1 ms-4">
+                        <h6 class="text-muted mb-1 text-uppercase fw-semibold">Images Generated</h6>
+                        <h2 class="mb-0 fw-bold">{{ total_images }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Stat 3 -->
+    <div class="col-md-4 mb-4">
+        <div class="card glass-card hover-card border-0 rounded-4 p-3">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-shrink-0 bg-success bg-opacity-10 p-3 rounded-circle text-success">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                            class="bi bi-braces-asterisk" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M1.114 8.063V7.9c1.005-.102 1.492-.615 1.492-1.604V3.14c0-1.204.316-1.841 1.01-2.222A2.75 2.75 0 0 1 5.3 1h.1a.5.5 0 0 1 0 1h-.08c-.68 0-1.12.24-1.31.6-.145.28-.21.72-.21 1.492v2.85c0 1.341-.537 2.193-1.42 2.508 0 .034.004.056.012.062.883.315 1.42 1.167 1.42 2.508v2.85c0 .77-.065 1.21-.21 1.491-.19.362-.63.601-1.31.601h-.08a.5.5 0 0 1 0 1h.1c.642 0 1.21-.199 1.684-.579.694-.381 1.01-1.018 1.01-2.222v-3.15c0-.989-.487-1.503-1.492-1.605ZM14.886 7.9v.162c-1.005.103-1.492.616-1.492 1.605v3.15c0 1.204-.316 1.841-1.01 2.222a2.75 2.75 0 0 1-1.684.579h-.1a.5.5 0 0 1 0-1h.08c.68 0 1.12-.24 1.31-.6.145-.28.21-.72.21-1.492v-2.85c0-1.341.537-2.193 1.42-2.508a.294.294 0 0 0-.012-.062c-.883-.315-1.42-1.167-1.42-2.508V3.14c0-.77.065-1.21.21-1.491.19-.362.63-.601 1.31-.601h.08a.5.5 0 0 1 0-1h-.1c-.642 0-1.21.199-1.684.579-.694.381-1.01 1.018-1.01 2.222v3.15c0 .99.487 1.503 1.492 1.604Z" />
+                            <path
+                                d="M7.458 5.485a.5.5 0 1 1 .584-.814L9 5.378l.958-.707a.5.5 0 1 1 .584.814L9.584 6.19l.958.707a.5.5 0 1 1-.584.814L9 7.004l-.958.707a.5.5 0 1 1-.584-.814l.958-.707-.958-.707Z" />
+                        </svg>
+                    </div>
+                    <div class="flex-grow-1 ms-4">
+                        <h6 class="text-muted mb-1 text-uppercase fw-semibold">Credits Used</h6>
+                        <h2 class="mb-0 fw-bold">{{ total_credits_used }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-lg-8 mb-4 mb-lg-0">
+        <div class="card glass-card border-0 rounded-4 shadow-sm p-4">
+            <h5 class="fw-bold mb-4">Generations Last 7 Days</h5>
+            <canvas id="generationChart" height="100"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card glass-card border-0 rounded-4 shadow-sm p-4 h-100">
+            <h5 class="fw-bold mb-4">Recent Users</h5>
+            <div class="list-group list-group-flush bg-transparent">
+                {% for user in users[:5] %}
+                <div class="list-group-item bg-transparent text-light border-secondary border-opacity-25 px-0 py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0 fw-bold">{{ user.username }}</h6>
+                            <small class="text-muted">{{ user.email }}</small>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">{{ user.credits }} C</span>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-muted">No users found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const ctx = document.getElementById('generationChart').getContext('2d');
+
+        // Gradient for the chart
+        let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(99, 102, 241, 0.5)');
+        gradient.addColorStop(1, 'rgba(99, 102, 241, 0.05)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ chart_labels | tojson }},
+        datasets: [{
+            label: 'Images Generated',
+            data: {{ chart_data | tojson }},
+        borderColor: '#6366f1',
+        backgroundColor: gradient,
+        borderWidth: 3,
+        pointBackgroundColor: '#fff',
+        pointBorderColor: '#6366f1',
+        pointBorderWidth: 2,
+        pointRadius: 4,
+        fill: true,
+        tension: 0.4
+            }]
+        },
+        options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.1)'
+                },
+                ticks: {
+                    color: '#94a3b8'
+                }
+            },
+            x: {
+                grid: {
+                    display: false
+                },
+                ticks: {
+                    color: '#94a3b8'
+                }
+            }
+        }
+    }
+    });
+});
+</script>
+{% endblock %}
